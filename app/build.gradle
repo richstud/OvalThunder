@@ -1,11 +1,11 @@
 plugins { id 'com.android.application' }
 android {
     namespace 'com.growwww.ovalthunder'
-    compileSdk 34
+    compileSdk 36
     defaultConfig {
         applicationId "in.growwww.ovalthunder"
         minSdk 24
-        targetSdk 34
+        targetSdk 36
         versionCode = (System.getenv("VERSION_CODE") ?: "1").toInteger()
         versionName = (System.getenv("VERSION_NAME") ?: "1.0.0")
     }
@@ -13,7 +13,7 @@ android {
         gwtest { storeFile file("../keys/test.keystore"); storePassword "ovalthunder"; keyAlias "test"; keyPassword "ovalthunder" }
     }
     buildTypes {
-        release { minifyEnabled false; signingConfig signingConfigs.gwtest }
+        release { minifyEnabled false; signingConfig = System.getenv("UNSIGNED") ? null : signingConfigs.gwtest }
         debug { signingConfig signingConfigs.gwtest }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }

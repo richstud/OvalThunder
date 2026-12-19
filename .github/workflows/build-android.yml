@@ -16,19 +16,22 @@ jobs:
         run: |
           npm install --no-save three@0.160.0
           mkdir -p app/src/main/assets && cd web && node build.js && cp dist/index.html ../app/src/main/assets/index.html
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: "8.9" }
+        with: { gradle-version: "8.11.1" }
       - name: Build APK
         env:
           VERSION_CODE: ${{ github.run_number }}
           VERSION_NAME: 1.0.${{ github.run_number }}
-        run: gradle :app:assembleRelease --no-daemon
+        run: |
+          gradle :app:assembleRelease --no-daemon
+          UNSIGNED=1 gradle :app:bundleRelease --no-daemon
       - name: Publish APK to a GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp app/build/outputs/apk/release/app-release.apk OvalThunder.apk
+          cp app/build/outputs/bundle/release/app-release.aab OvalThunder-unsigned.aab
           TAG=build-${{ github.run_number }}
-          gh release create "$TAG" OvalThunder.apk --title "Oval Thunder build ${{ github.run_number }}" --notes "Test APK (sideload). Built from ${{ github.sha }}." --latest
+          gh release create "$TAG" OvalThunder.apk OvalThunder-unsigned.aab --title "Oval Thunder build ${{ github.run_number }}" --notes "Test APK (sideload). Built from ${{ github.sha }}." --latest
