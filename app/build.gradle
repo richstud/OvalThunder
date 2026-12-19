@@ -6,15 +6,15 @@ android {
         applicationId "in.growwww.ovalthunder"
         minSdk 24
         targetSdk 34
-        versionCode (System.getenv("VERSION_CODE") ?: "1").toInteger()
-        versionName System.getenv("VERSION_NAME") ?: "1.0.0"
+        versionCode = (System.getenv("VERSION_CODE") ?: "1").toInteger()
+        versionName = (System.getenv("VERSION_NAME") ?: "1.0.0")
     }
     signingConfigs {
-        test { storeFile file("../keys/test.keystore"); storePassword "ovalthunder"; keyAlias "test"; keyPassword "ovalthunder" }
+        gwtest { storeFile file("../keys/test.keystore"); storePassword "ovalthunder"; keyAlias "test"; keyPassword "ovalthunder" }
     }
     buildTypes {
-        release { minifyEnabled false; signingConfig signingConfigs.test }
-        debug { signingConfig signingConfigs.test }
+        release { minifyEnabled false; signingConfig signingConfigs.gwtest }
+        debug { signingConfig signingConfigs.gwtest }
     }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
