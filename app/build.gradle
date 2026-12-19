@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.growwww.ovalthunder'
+    compileSdk 34
+    defaultConfig {
+        applicationId "in.growwww.ovalthunder"
+        minSdk 24
+        targetSdk 34
+        versionCode (System.getenv("VERSION_CODE") ?: "1").toInteger()
+        versionName System.getenv("VERSION_NAME") ?: "1.0.0"
+    }
+    signingConfigs {
+        test { storeFile file("../keys/test.keystore"); storePassword "ovalthunder"; keyAlias "test"; keyPassword "ovalthunder" }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.test }
+        debug { signingConfig signingConfigs.test }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
