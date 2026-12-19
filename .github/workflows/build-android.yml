@@ -15,7 +15,7 @@ jobs:
       - name: Bundle game into a single offline HTML file
         run: |
           npm install --no-save three@0.160.0
-          cd web && node build.js && cp dist/index.html ../app/src/main/assets/index.html
+          mkdir -p app/src/main/assets && cd web && node build.js && cp dist/index.html ../app/src/main/assets/index.html
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4

@@ -16,11 +16,13 @@ const CARS = [
   { id: 'thunder', name: 'Thunder V8', cls: 'Stock Car', price: 0, top: 78, acc: 15, grip: 1.0, color: '#d0121b', color2: '#ffffff', num: 24, shape: 'stock', rim: 0xc0c4cc },
   { id: 'rogue', name: 'Rogue 440', cls: 'Muscle Car', price: 4000, top: 79.5, acc: 16.5, grip: 0.98, color: '#ffd400', color2: '#121212', num: 33, shape: 'muscle', rim: 0xc0c4cc },
   { id: 'blaze', name: 'Blaze SS', cls: 'Stock Car', price: 8000, top: 81, acc: 16, grip: 1.05, color: '#ff7a00', color2: '#121212', num: 8, shape: 'stock', rim: 0x222222 },
+  { id: 'rhino', name: 'Rhino 4x4', cls: 'Off-Roader', price: 12000, top: 82, acc: 19, grip: 1.02, color: '#4b5a32', color2: '#121212', num: 4, shape: 'rhino', rim: 0x1a1a1a },
   { id: 'viper', name: 'Viper GT-R', cls: 'Grand Tourer', price: 18000, top: 84, acc: 17, grip: 1.1, color: '#11a84a', color2: '#ffe600', num: 51, shape: 'gt', rim: 0xd9d9d9 },
   { id: 'storm', name: 'Storm RS', cls: 'Stock Car', price: 25000, top: 85, acc: 18, grip: 1.12, color: '#00b3c7', color2: '#ffffff', num: 17, shape: 'stock', rim: 0x1a1a1a },
   { id: 'phantom', name: 'Phantom X', cls: 'Grand Tourer', price: 32000, top: 86, acc: 18.5, grip: 1.13, color: '#16161b', color2: '#d4a73f', num: 7, shape: 'gt', rim: 0xd4a73f },
   { id: 'kaiju', name: 'Kaiju Turbo', cls: 'Muscle Car', price: 40000, top: 87, acc: 19.5, grip: 1.14, color: '#6a1bd6', color2: '#ffd400', num: 77, shape: 'muscle', rim: 0xffd400 },
   { id: 'titan', name: 'Titan Super', cls: 'Super Stock', price: 50000, top: 88.5, acc: 19.5, grip: 1.18, color: '#1546d6', color2: '#ff2d55', num: 99, shape: 'stock', rim: 0xeeeeee },
+  { id: 'kestrel', name: 'Kestrel S', cls: 'Luxury Sport Sedan', price: 58000, top: 89, acc: 20.5, grip: 1.2, color: '#0f2f6b', color2: '#e8e8f0', num: 3, shape: 'sedan', rim: 0x9aa0a8 },
   { id: 'apex', name: 'Apex LMP', cls: 'Prototype', price: 65000, top: 90, acc: 21, grip: 1.23, color: '#ff2d87', color2: '#16161b', num: 6, shape: 'proto', rim: 0x1a1a1a },
   { id: 'nova', name: 'Nova Hyper EV', cls: 'Hypercar', price: 80000, top: 92, acc: 22, grip: 1.25, color: '#e8e8f0', color2: '#00d5ff', num: 1, shape: 'hyper', rim: 0x1a1a1a },
 ];
@@ -123,6 +125,11 @@ function bodyShape(type) {
   } else if (type === 'muscle') {
     s.moveTo(-2.45, 0.3); s.lineTo(2.4, 0.3); s.quadraticCurveTo(2.6, 0.32, 2.58, 0.55); s.lineTo(2.52, 0.8); s.lineTo(0.7, 0.86);
     s.lineTo(-1.7, 0.9); s.lineTo(-2.5, 0.92); s.lineTo(-2.53, 0.5); s.quadraticCurveTo(-2.53, 0.3, -2.45, 0.3);
+  } else if (type === 'sedan') {
+    s.moveTo(-2.45, 0.28); s.lineTo(2.35, 0.28); s.quadraticCurveTo(2.62, 0.3, 2.6, 0.48); s.quadraticCurveTo(2.56, 0.64, 2.2, 0.68); s.lineTo(0.95, 0.8);
+    s.lineTo(-1.85, 0.86); s.quadraticCurveTo(-2.45, 0.86, -2.5, 0.74); s.lineTo(-2.52, 0.45); s.quadraticCurveTo(-2.52, 0.28, -2.45, 0.28);
+  } else if (type === 'rhino') {
+    s.moveTo(-2.2, 0.6); s.lineTo(2.18, 0.6); s.lineTo(2.28, 0.76); s.lineTo(2.26, 1.24); s.lineTo(0.9, 1.3); s.lineTo(-2.2, 1.32); s.lineTo(-2.25, 0.76); s.lineTo(-2.2, 0.6);
   } else if (type === 'proto') {
     s.moveTo(-2.45, 0.2); s.lineTo(2.4, 0.2); s.quadraticCurveTo(2.78, 0.21, 2.72, 0.3); s.quadraticCurveTo(2.5, 0.5, 1.6, 0.6); s.lineTo(0.9, 0.62);
     s.lineTo(-1.2, 0.76); s.lineTo(-2.45, 0.73); s.lineTo(-2.5, 0.35); s.quadraticCurveTo(-2.5, 0.2, -2.45, 0.2);
@@ -137,9 +144,13 @@ const CABIN = {
   gt: { pts: [[0.75, 0.76], [-0.1, 1.12], [-0.9, 1.13], [-1.9, 0.81]], w: 1.56, roof: [-0.9, -0.1, 1.13] },
   hyper: { pts: [[0.6, 0.65], [-0.2, 1.0], [-0.9, 1.0], [-1.8, 0.74]], w: 1.5, roof: [-0.9, -0.2, 1.0] },
   muscle: { pts: [[0.7, 0.85], [-0.05, 1.3], [-1.05, 1.31], [-1.7, 0.89]], w: 1.6, roof: [-1.05, -0.05, 1.31] },
+  sedan: { pts: [[0.95, 0.79], [0.2, 1.22], [-1.0, 1.24], [-1.9, 0.85]], w: 1.56, roof: [-1.0, 0.2, 1.24] },
+  rhino: { pts: [[0.9, 1.28], [0.62, 1.95], [-2.0, 1.95], [-2.15, 1.3]], w: 1.72, roof: [-2.0, 0.62, 1.96] },
   proto: { pts: [[0.9, 0.6], [0.2, 1.0], [-0.6, 1.02], [-1.4, 0.75]], w: 1.2, roof: [-0.6, 0.2, 1.02] },
 };
-const BODYW = { stock: 1.95, gt: 2.0, hyper: 2.05, muscle: 2.0, proto: 2.0 };
+const BODYW = { stock: 1.95, gt: 2.0, hyper: 2.05, muscle: 2.0, proto: 2.0, sedan: 1.98, rhino: 2.0 };
+const WHEEL = { rhino: { r: 0.52, w: 0.42, z: 1.45 }, sedan: { r: 0.37, w: 0.3, z: 1.55 } };
+const TAILZ = { rhino: -2.28 };
 const TWIN = t => t === 'hyper' || t === 'proto';
 function extrudeProfile(shape, width, bevel) {
   const bt = bevel ? 0.07 : 0;
@@ -188,20 +199,49 @@ function makeCar(carId, look, opts = {}) {
   const rn = new T.Mesh(new T.PlaneGeometry(0.9, 0.9), new T.MeshStandardMaterial({ map: numberTex(look.num, look.paint, true), roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 }));
   rn.rotation.set(-PI / 2, 0, PI / 2); rn.position.set(0, ry + 0.04, (r0 + r1) / 2); if (!TWIN(type)) grp.add(rn);
   const dMat = new T.MeshStandardMaterial({ map: numberTex(look.num, look.paint, false), roughness: 0.45, polygonOffset: true, polygonOffsetFactor: -2 });
-  const doorY = { stock: 0.6, muscle: 0.62, gt: 0.52, hyper: 0.46, proto: 0.44 }[type], dh = TWIN(type) ? 0.34 : 0.46;
+  const doorY = { stock: 0.6, muscle: 0.62, gt: 0.52, hyper: 0.46, proto: 0.44, sedan: 0.56, rhino: 0.98 }[type], dh = TWIN(type) ? 0.34 : 0.46;
   [1, -1].forEach(sd => { const d = new T.Mesh(new T.PlaneGeometry(dh * 2, dh), dMat); d.position.set(sd * (bw / 2 + 0.006), doorY, -0.25); d.rotation.y = sd * PI / 2; grp.add(d); });
   // details
   const hlMat = new T.MeshStandardMaterial({ color: 0xfff2c0, emissive: 0xfff0c0, emissiveIntensity: opts.night ? 3 : 0.6 });
   const tlMat = new T.MeshStandardMaterial({ color: 0x550000, emissive: 0xff1010, emissiveIntensity: 1.2 });
-  const noseX = { stock: 2.5, muscle: 2.55, gt: 2.5, hyper: 2.6, proto: 2.6 }[type], hly = { stock: 0.6, muscle: 0.66, gt: 0.5, hyper: 0.42, proto: 0.38 }[type];
+  const noseX = { stock: 2.5, muscle: 2.55, gt: 2.5, hyper: 2.6, proto: 2.6, sedan: 2.55, rhino: 2.28 }[type], hly = { stock: 0.6, muscle: 0.66, gt: 0.5, hyper: 0.42, proto: 0.38, sedan: 0.56, rhino: 1.05 }[type];
+  const chrome = new T.MeshStandardMaterial({ color: 0xdfe3e8, metalness: 1, roughness: 0.15 });
+  const tz = TAILZ[type] || -2.52, custom = type === 'sedan' || type === 'rhino';
   [1, -1].forEach(sd => {
-    const h = new T.Mesh(new T.BoxGeometry(0.42, 0.1, 0.08), hlMat); h.position.set(sd * 0.6, hly, noseX); h.rotation.x = -0.4; grp.add(h);
-    const tl = new T.Mesh(new T.BoxGeometry(0.5, 0.1, 0.05), tlMat); tl.position.set(sd * 0.58, { stock: 0.8, muscle: 0.8, gt: 0.7, hyper: 0.66, proto: 0.62 }[type], -2.52); grp.add(tl);
+    if (!custom) { const h = new T.Mesh(new T.BoxGeometry(0.42, 0.1, 0.08), hlMat); h.position.set(sd * 0.6, hly, noseX); h.rotation.x = -0.4; grp.add(h); }
+    const tl = new T.Mesh(new T.BoxGeometry(0.5, 0.1, 0.05), tlMat); tl.position.set(sd * 0.58, { stock: 0.8, muscle: 0.8, gt: 0.7, hyper: 0.66, proto: 0.62, sedan: 0.74, rhino: 1.12 }[type], tz); grp.add(tl);
+    // mirrors
+    const mx = cab.pts[0][0] - 0.3, my = cab.pts[0][1] + 0.08; const mir = new T.Mesh(new T.BoxGeometry(0.14, 0.11, 0.2), paintMat); mir.position.set(sd * (bw / 2 + 0.06), my, mx); grp.add(mir);
+    // exhaust tips
+    if (type !== 'rhino') { const ex = (type === 'sedan') ? [0.52, 0.74] : [0.6]; ex.forEach(x => { const e = new T.Mesh(new T.CylinderGeometry(0.06, 0.06, 0.18, 12, 1, true), chrome); e.rotation.x = PI / 2; e.position.set(sd * x, 0.34, -2.52); grp.add(e); }); }
   });
-  const grille = new T.Mesh(new T.BoxGeometry(1.0, 0.14, 0.06), black); grille.position.set(0, 0.4, noseX + 0.05); grp.add(grille);
-  const split = new T.Mesh(new T.BoxGeometry(bw - 0.1, 0.06, 0.35), black); split.position.set(0, 0.22, 2.42); grp.add(split);
+  const grille = new T.Mesh(new T.BoxGeometry(type === 'rhino' ? 1.3 : 1.0, type === 'rhino' ? 0.36 : 0.14, 0.06), black); grille.position.set(0, type === 'rhino' ? 0.98 : 0.4, noseX + 0.02); grp.add(grille);
+  const split = new T.Mesh(new T.BoxGeometry(bw - 0.1, 0.06, 0.35), black); split.position.set(0, type === 'rhino' ? 0.58 : 0.22, noseX - 0.08); grp.add(split);
   const detach = [];
-  if (type === 'stock' || type === 'muscle') {
+  if (type === 'sedan') {
+    const ringM = new T.MeshStandardMaterial({ color: 0xffffff, emissive: 0xcfe6ff, emissiveIntensity: opts.night ? 4 : 1.6 });
+    [1, -1].forEach(sd => [0.46, 0.74].forEach(x => { const rg = new T.Mesh(new T.TorusGeometry(0.1, 0.022, 8, 24), ringM); rg.position.set(sd * x, 0.56, 2.5 - (x - 0.46) * 0.25); rg.rotation.y = sd * 0.25; grp.add(rg); const lens = new T.Mesh(new T.CircleGeometry(0.075, 18), hlMat); lens.position.copy(rg.position); lens.rotation.y = rg.rotation.y; grp.add(lens); }));
+    [-0.12, 0.12].forEach(x => { const gs = new T.Mesh(new T.BoxGeometry(0.03, 0.12, 0.04), chrome); gs.position.set(x * 3, 0.42, noseX + 0.06); grp.add(gs); });
+    const lip = new T.Mesh(new T.BoxGeometry(1.5, 0.05, 0.16), stripeMat); lip.position.set(0, 0.9, -2.38); lip.rotation.x = 0.25; grp.add(lip); detach.push(lip);
+    [1, -1].forEach(sd => { const sk = new T.Mesh(new T.BoxGeometry(0.06, 0.1, 2.4), black); sk.position.set(sd * (bw / 2 + 0.02), 0.3, 0); grp.add(sk); });
+    const intake = new T.Mesh(new T.BoxGeometry(1.6, 0.12, 0.05), black); intake.position.set(0, 0.3, noseX + 0.02); grp.add(intake);
+  } else if (type === 'rhino') {
+    [1, -1].forEach(sd => {
+      const hl = new T.Mesh(new T.CylinderGeometry(0.16, 0.16, 0.08, 20), hlMat); hl.rotation.x = PI / 2; hl.position.set(sd * 0.72, 1.02, noseX + 0.02); grp.add(hl);
+      const bez = new T.Mesh(new T.TorusGeometry(0.17, 0.03, 8, 24), chrome); bez.position.set(sd * 0.72, 1.02, noseX + 0.07); grp.add(bez);
+      [1.45, -1.45].forEach(z => { const fl = new T.Mesh(new T.BoxGeometry(0.28, 0.12, 1.3), black); fl.position.set(sd * (bw / 2 + 0.06), 1.12, z); grp.add(fl); });
+      const step = new T.Mesh(new T.BoxGeometry(0.22, 0.06, 1.3), black); step.position.set(sd * (bw / 2 + 0.06), 0.62, 0); grp.add(step);
+      const rail = new T.Mesh(new T.BoxGeometry(0.05, 0.05, 2.4), black); rail.position.set(sd * 0.72, 2.02, -0.7); grp.add(rail);
+    });
+    [-0.36, -0.12, 0.12, 0.36].forEach(y => { const bar = new T.Mesh(new T.BoxGeometry(1.2, 0.04, 0.04), chrome); bar.position.set(0, 0.98 + y * 0.4, noseX + 0.07); grp.add(bar); });
+    const bull = new T.Group(); const tube = new T.Mesh(new T.BoxGeometry(1.7, 0.08, 0.08), black); tube.position.set(0, 0.78, noseX + 0.25); bull.add(tube);
+    [-0.6, 0.6].forEach(x => { const up = new T.Mesh(new T.BoxGeometry(0.08, 0.5, 0.08), black); up.position.set(x, 0.95, noseX + 0.22); bull.add(up); }); grp.add(bull);
+    const lb = new T.Group(); const bar = new T.Mesh(new T.BoxGeometry(1.4, 0.12, 0.14), black); bar.position.set(0, 2.06, 0.45); lb.add(bar);
+    for (let i = 0; i < 6; i++) { const l = new T.Mesh(new T.BoxGeometry(0.18, 0.08, 0.02), hlMat); l.position.set(-0.55 + i * 0.22, 2.06, 0.53); lb.add(l); } grp.add(lb);
+    const sp = new T.Group(); const st = new T.Mesh(new T.CylinderGeometry(0.46, 0.46, 0.32, 22), new T.MeshStandardMaterial({ color: 0x111111, roughness: 0.85 })); st.rotation.x = PI / 2; sp.add(st);
+    const cv = new T.Mesh(new T.CircleGeometry(0.34, 22), stripeMat); cv.position.z = -0.17; cv.rotation.y = PI; sp.add(cv); sp.position.set(0, 1.15, tz - 0.2); grp.add(sp);
+    detach.push(lb, bull);
+  } else if (type === 'stock' || type === 'muscle') {
     const sp = new T.Mesh(new T.BoxGeometry(1.75, 0.26, 0.03), type === 'muscle' ? stripeMat : black); sp.position.set(0, 1.02, -2.44); sp.rotation.x = 0.55; grp.add(sp); detach.push(sp);
     if (type === 'muscle') { const sc = new T.Mesh(new T.BoxGeometry(0.6, 0.14, 0.9), black); sc.position.set(0, 0.88, 1.5); sc.rotation.x = -0.03; grp.add(sc); }
   } else {
@@ -218,23 +258,24 @@ function makeCar(carId, look, opts = {}) {
   // wheels
   const tireM = new T.MeshStandardMaterial({ color: 0x111111, roughness: 0.85 });
   const rimM = new T.MeshStandardMaterial({ color: spec.rim, metalness: 0.9, roughness: 0.25 });
-  const tireG = new T.CylinderGeometry(0.36, 0.36, 0.3, 22); tireG.rotateZ(PI / 2);
-  const rimG = new T.CylinderGeometry(0.25, 0.25, 0.31, 18); rimG.rotateZ(PI / 2);
-  const spokeG = new T.BoxGeometry(0.02, 0.46, 0.07);
+  const WP = WHEEL[type] || { r: 0.36, w: 0.3, z: 1.5 };
+  const tireG = new T.CylinderGeometry(WP.r, WP.r, WP.w, 24); tireG.rotateZ(PI / 2);
+  const rimG = new T.CylinderGeometry(WP.r * 0.69, WP.r * 0.69, WP.w + 0.01, 18); rimG.rotateZ(PI / 2);
+  const spokeG = new T.BoxGeometry(0.02, WP.r * 1.28, 0.07);
   const wheels = [], fronts = [];
-  [[1, 1.5], [-1, 1.5], [1, -1.5], [-1, -1.5]].forEach(([sx, z]) => {
-    const pivot = new T.Group(); pivot.position.set(sx * (bw / 2 - 0.1), 0.36, z);
+  [[1, WP.z], [-1, WP.z], [1, -WP.z], [-1, -WP.z]].forEach(([sx, z]) => {
+    const pivot = new T.Group(); pivot.position.set(sx * (bw / 2 - 0.1), WP.r, z);
     const spin = new T.Group(); pivot.add(spin);
     const t = new T.Mesh(tireG, tireM); t.castShadow = true; spin.add(t); spin.add(new T.Mesh(rimG, rimM));
-    for (let k = 0; k < 3; k++) { const sp = new T.Mesh(spokeG, black); sp.position.x = sx * 0.16; sp.rotation.x = k * PI / 3; spin.add(sp); }
+    for (let k = 0; k < 3; k++) { const sp = new T.Mesh(spokeG, black); sp.position.x = sx * (WP.w / 2 + 0.01); sp.rotation.x = k * PI / 3; spin.add(sp); }
     grp.add(pivot); wheels.push(spin); if (z > 0) fronts.push(pivot);
   });
   const blob = new T.Mesh(new T.PlaneGeometry(2.6, 5.6), new T.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }));
   blob.rotation.x = -PI / 2; blob.position.y = 0.03; grp.add(blob);
   const flameM = new T.MeshBasicMaterial({ color: 0x5ab0ff, transparent: true, opacity: 0.85, blending: T.AdditiveBlending, depthWrite: false });
-  const flames = []; [0.45, -0.45].forEach(x => { const f = new T.Mesh(new T.ConeGeometry(0.12, 0.9, 8), flameM); f.rotation.x = -PI / 2; f.position.set(x, 0.38, -2.95); f.visible = false; grp.add(f); flames.push(f); });
+  const flames = []; [0.45, -0.45].forEach(x => { const f = new T.Mesh(new T.ConeGeometry(0.12, 0.9, 8), flameM); f.rotation.x = -PI / 2; f.position.set(x, type === 'rhino' ? 0.7 : 0.38, tz - 0.43); f.visible = false; grp.add(f); flames.push(f); });
   if (opts.night) { const beam = new T.Mesh(new T.PlaneGeometry(9, 26), new T.MeshBasicMaterial({ map: beamTex, transparent: true, blending: T.AdditiveBlending, depthWrite: false })); beam.rotation.x = -PI / 2; beam.position.set(0, 0.06, 15.5); grp.add(beam); }
-  grp.userData = { wheels, fronts, flames, tlMat, detach };
+  grp.userData = { wheels, fronts, flames, tlMat, detach, wr: WP.r, camY: type === 'rhino' ? 1.85 : 1.33 };
   return grp;
 }
 
@@ -597,7 +638,7 @@ function stepCar(c, dt) {
   }
   c.steerVis = lerp(c.steerVis, clamp(ct.steer + (c.phi * 1.5), -1, 1), 1 - Math.exp(-dt * 8));
   placeCar(c);
-  const ud = c.mesh.userData; ud.wheels.forEach(w => w.rotation.x += c.v * dt / 0.36);
+  const ud = c.mesh.userData; ud.wheels.forEach(w => w.rotation.x += c.v * dt / ud.wr);
   ud.flames.forEach(f => { f.visible = c.nitroOn; if (c.nitroOn) f.scale.set(1, 0.7 + Math.random() * 0.6, 1); });
   ud.tlMat.emissiveIntensity = ct.brk ? 4 : 1.2;
   if (c.slide && c.v > 18 && Math.random() < 0.5) { const h = c.heading; race.smoke.emit(c.pos[0] - Math.sin(h) * 2, c.pos[1] + 0.3, c.pos[2] - Math.cos(h) * 2, rnd(-1, 1), rnd(0.5, 1.5), rnd(-1, 1), 0.9); }
@@ -781,7 +822,7 @@ function updateCamera(dt) {
     r.sunL.position.set(c.pos[0] + r.sunDir.x * 200, c.pos[1] + r.sunDir.y * 200, c.pos[2] + r.sunDir.z * 200); r.sunL.target.position.set(c.pos[0], c.pos[1], c.pos[2]);
     return;
   }
-  if (mode === 2) { const hf = Math.sin(h), hz = Math.cos(h); camTmp.set(c.pos[0] + hf * 0.3, c.pos[1] + 1.33, c.pos[2] + hz * 0.3); lookTmp.set(c.pos[0] + hf * 30, c.pos[1] + 1.0 + (c.bank || 0) * 0, c.pos[2] + hz * 30); camera.position.copy(camTmp); }
+  if (mode === 2) { const hf = Math.sin(h), hz = Math.cos(h); camTmp.set(c.pos[0] + hf * 0.3, c.pos[1] + c.mesh.userData.camY, c.pos[2] + hz * 0.3); lookTmp.set(c.pos[0] + hf * 30, c.pos[1] + 1.0 + (c.bank || 0) * 0, c.pos[2] + hz * 30); camera.position.copy(camTmp); }
   else {
     camTmp.set(c.pos[0] - fx * back, c.pos[1] + up, c.pos[2] - fz * back);
     if (!r.camInit) { camera.position.copy(camTmp); r.camInit = true; }
